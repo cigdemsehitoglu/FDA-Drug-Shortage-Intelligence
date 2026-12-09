@@ -74,47 +74,36 @@ The following tools and technologies were used in this project:
 
 ```text
 FDA-Drug-Shortage-Intelligence/
-â”œâ”€â”€ data/
-â”‚   â”œâ”€â”€ raw/
-â”‚   â”‚   â”œâ”€â”€ extracted/
-â”‚   â”‚   â”‚   â””â”€â”€ drug-shortages-0001-of-0001.json
-â”‚   â”‚   â”œâ”€â”€ data_download_record.docx
-â”‚   â”‚   â””â”€â”€ drug-shortages-0001-of-0001.json.zip
-â”‚   â”œâ”€â”€ processed/
-â”‚   â”‚   â””â”€â”€ drug_shortages_cleaned.csv
-â”‚   â””â”€â”€ src/
-â”‚       â”œâ”€â”€ load_data.py
-â”‚       â”œâ”€â”€ load_database.py
-â”‚       â””â”€â”€ run_analysis.py
-â”œâ”€â”€ database/
-â”‚   â””â”€â”€ drug_shortages.db
-â”œâ”€â”€ reports/
-â”‚   â”œâ”€â”€ analysis_findings.md
-â”‚   â”œâ”€â”€ data_dictionary.md
-â”‚   â””â”€â”€ data_dictionary.xlsx
-â”œâ”€â”€ sql/
-â”‚   â””â”€â”€ analysis_queries/
-â”‚       â”œâ”€â”€ current_by_drug.sql
-â”‚       â”œâ”€â”€ current_by_manufacturer.sql
-â”‚       â”œâ”€â”€ current_drug_manufacturer_count.sql
-â”‚       â”œâ”€â”€ current_drug_manufacturer_detail.sql
-â”‚       â”œâ”€â”€ current_percentage_by_dosage_form.sql
-â”‚       â”œâ”€â”€ current_percentage_by_drug.sql
-â”‚       â”œâ”€â”€ current_percentage_by_manufacturer.sql
-â”‚       â”œâ”€â”€ demand_increase_by_year.sql
-â”‚       â”œâ”€â”€ dosage_form_analysis.sql
-â”‚       â”œâ”€â”€ drug_manufacturer_concentration_index.sql
-â”‚       â”œâ”€â”€ manufacturer_concentration_by_drug.sql
-â”‚       â”œâ”€â”€ resolved_by_manufacturer.sql
-â”‚       â”œâ”€â”€ resolved_by_year.sql
-â”‚       â”œâ”€â”€ shortage_reason_distribution.sql
-â”‚       â”œâ”€â”€ status_by_dosage_form.sql
-â”‚       â”œâ”€â”€ status_by_manufacturer.sql
-â”‚       â”œâ”€â”€ status_distribution.sql
-â”‚       â”œâ”€â”€ top_drugs.sql
-â”‚       â”œâ”€â”€ top_manufacturers.sql
-â”‚       â””â”€â”€ yearly_status_trend.sql
-â””â”€â”€ README.md
+|-- data/
+|   |-- raw/
+|   |   |-- extracted/
+|   |   |   `-- drug-shortages-0001-of-0001.json
+|   |   |-- data_download_record.docx
+|   |   `-- drug-shortages-0001-of-0001.json.zip
+|   |-- processed/
+|   |   `-- drug_shortages_cleaned.csv
+|   `-- src/
+|       |-- load_data.py
+|       |-- load_database.py
+|       |-- run_analysis.py
+|       `-- create_visualizations.py
+|-- database/
+|   `-- drug_shortages.db
+|-- reports/
+|   |-- analysis_findings.md
+|   |-- data_dictionary.md
+|   |-- data_dictionary.xlsx
+|   `-- figures/
+|       |-- 01_status_distribution.png
+|       |-- 02_dosage_form_distribution.png
+|       |-- 03_top_manufacturers.png
+|       |-- 04_yearly_shortage_trend.png
+|       |-- 05_therapeutic_category_distribution.png
+|       |-- 06_shortage_reason_distribution.png
+|       `-- 07_yearly_status_trend.png
+|-- sql/
+|   `-- analysis_queries/ (20 SQL files)
+`-- README.md
 ```
 ## SQL Analysis
 
