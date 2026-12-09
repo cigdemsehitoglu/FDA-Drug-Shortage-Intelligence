@@ -251,3 +251,4 @@ The project includes seven visualizations generated using Python, Pandas, Matplo
 ### 7. Yearly Status Trend
 
 ![Yearly Status Trend](reports/figures/07_yearly_status_trend.png)
+
