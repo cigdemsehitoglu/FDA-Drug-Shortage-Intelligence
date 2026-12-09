@@ -82,7 +82,7 @@ FDA-Drug-Shortage-Intelligence/
 │   │   └── drug-shortages-0001-of-0001.json.zip
 │   ├── processed/
 │   │   └── drug_shortages_cleaned.csv
-│   │   └── src/
+│   └── src/
 │       ├── load_data.py
 │       ├── load_database.py
 │       └── run_analysis.py
@@ -91,14 +91,31 @@ FDA-Drug-Shortage-Intelligence/
 ├── reports/
 │   ├── analysis_findings.md
 │   ├── data_dictionary.md
-│   └── data_dictionary.md.xlsx
+│   └── data_dictionary.xlsx
 ├── sql/
-│   ├── analysis.sql
 │   └── analysis_queries/
-│       ├── 20 SQL query files
+│       ├── current_by_drug.sql
+│       ├── current_by_manufacturer.sql
+│       ├── current_drug_manufacturer_count.sql
+│       ├── current_drug_manufacturer_detail.sql
+│       ├── current_percentage_by_dosage_form.sql
+│       ├── current_percentage_by_drug.sql
+│       ├── current_percentage_by_manufacturer.sql
+│       ├── demand_increase_by_year.sql
+│       ├── dosage_form_analysis.sql
+│       ├── drug_manufacturer_concentration_index.sql
+│       ├── manufacturer_concentration_by_drug.sql
+│       ├── resolved_by_manufacturer.sql
+│       ├── resolved_by_year.sql
+│       ├── shortage_reason_distribution.sql
+│       ├── status_by_dosage_form.sql
+│       ├── status_by_manufacturer.sql
+│       ├── status_distribution.sql
+│       ├── top_drugs.sql
+│       ├── top_manufacturers.sql
+│       └── yearly_status_trend.sql
 └── README.md
 ```
-
 ## SQL Analysis
 
 A total of 20 SQL analyses were developed to explore patterns in FDA drug shortage records.
