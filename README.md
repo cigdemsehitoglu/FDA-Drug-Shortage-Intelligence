@@ -220,3 +220,22 @@ With an educational and professional background in Pharmacy and a diploma in Web
 
 My multidisciplinary background combines pharmaceutical domain knowledge with software development and data analysis skills. Through this project, I apply Python, SQL, and SQLite to explore patterns in FDA drug shortage records and investigate data-driven insights in the pharmaceutical sector.
 
+## Data Visualizations
+
+The project includes four visualizations generated using Python, Pandas, Matplotlib, and SQLite.
+
+### 1. Shortage Status Distribution
+
+![Shortage Status Distribution](reports/figures/01_status_distribution.png)
+
+### 2. Dosage Form Distribution
+
+![Dosage Form Distribution](reports/figures/02_dosage_form_distribution.png)
+
+### 3. Top 10 Manufacturers
+
+![Top 10 Manufacturers](reports/figures/03_top_manufacturers.png)
+
+### 4. Yearly Shortage Trend
+
+![Yearly Shortage Trend](reports/figures/04_yearly_shortage_trend.png)
