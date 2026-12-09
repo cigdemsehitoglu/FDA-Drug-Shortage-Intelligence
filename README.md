@@ -1,4 +1,4 @@
-
+﻿
 # FDA Drug Shortage Intelligence
 
 An exploratory data analysis project using FDA drug shortage records to investigate shortage status, drug categories, manufacturer patterns, dosage forms, and reported shortage reasons.
@@ -74,47 +74,47 @@ The following tools and technologies were used in this project:
 
 ```text
 FDA-Drug-Shortage-Intelligence/
-├── data/
-│   ├── raw/
-│   │   ├── extracted/
-│   │   │   └── drug-shortages-0001-of-0001.json
-│   │   ├── data_download_record.docx
-│   │   └── drug-shortages-0001-of-0001.json.zip
-│   ├── processed/
-│   │   └── drug_shortages_cleaned.csv
-│   └── src/
-│       ├── load_data.py
-│       ├── load_database.py
-│       └── run_analysis.py
-├── database/
-│   └── drug_shortages.db
-├── reports/
-│   ├── analysis_findings.md
-│   ├── data_dictionary.md
-│   └── data_dictionary.xlsx
-├── sql/
-│   └── analysis_queries/
-│       ├── current_by_drug.sql
-│       ├── current_by_manufacturer.sql
-│       ├── current_drug_manufacturer_count.sql
-│       ├── current_drug_manufacturer_detail.sql
-│       ├── current_percentage_by_dosage_form.sql
-│       ├── current_percentage_by_drug.sql
-│       ├── current_percentage_by_manufacturer.sql
-│       ├── demand_increase_by_year.sql
-│       ├── dosage_form_analysis.sql
-│       ├── drug_manufacturer_concentration_index.sql
-│       ├── manufacturer_concentration_by_drug.sql
-│       ├── resolved_by_manufacturer.sql
-│       ├── resolved_by_year.sql
-│       ├── shortage_reason_distribution.sql
-│       ├── status_by_dosage_form.sql
-│       ├── status_by_manufacturer.sql
-│       ├── status_distribution.sql
-│       ├── top_drugs.sql
-│       ├── top_manufacturers.sql
-│       └── yearly_status_trend.sql
-└── README.md
+â”œâ”€â”€ data/
+â”‚   â”œâ”€â”€ raw/
+â”‚   â”‚   â”œâ”€â”€ extracted/
+â”‚   â”‚   â”‚   â””â”€â”€ drug-shortages-0001-of-0001.json
+â”‚   â”‚   â”œâ”€â”€ data_download_record.docx
+â”‚   â”‚   â””â”€â”€ drug-shortages-0001-of-0001.json.zip
+â”‚   â”œâ”€â”€ processed/
+â”‚   â”‚   â””â”€â”€ drug_shortages_cleaned.csv
+â”‚   â””â”€â”€ src/
+â”‚       â”œâ”€â”€ load_data.py
+â”‚       â”œâ”€â”€ load_database.py
+â”‚       â””â”€â”€ run_analysis.py
+â”œâ”€â”€ database/
+â”‚   â””â”€â”€ drug_shortages.db
+â”œâ”€â”€ reports/
+â”‚   â”œâ”€â”€ analysis_findings.md
+â”‚   â”œâ”€â”€ data_dictionary.md
+â”‚   â””â”€â”€ data_dictionary.xlsx
+â”œâ”€â”€ sql/
+â”‚   â””â”€â”€ analysis_queries/
+â”‚       â”œâ”€â”€ current_by_drug.sql
+â”‚       â”œâ”€â”€ current_by_manufacturer.sql
+â”‚       â”œâ”€â”€ current_drug_manufacturer_count.sql
+â”‚       â”œâ”€â”€ current_drug_manufacturer_detail.sql
+â”‚       â”œâ”€â”€ current_percentage_by_dosage_form.sql
+â”‚       â”œâ”€â”€ current_percentage_by_drug.sql
+â”‚       â”œâ”€â”€ current_percentage_by_manufacturer.sql
+â”‚       â”œâ”€â”€ demand_increase_by_year.sql
+â”‚       â”œâ”€â”€ dosage_form_analysis.sql
+â”‚       â”œâ”€â”€ drug_manufacturer_concentration_index.sql
+â”‚       â”œâ”€â”€ manufacturer_concentration_by_drug.sql
+â”‚       â”œâ”€â”€ resolved_by_manufacturer.sql
+â”‚       â”œâ”€â”€ resolved_by_year.sql
+â”‚       â”œâ”€â”€ shortage_reason_distribution.sql
+â”‚       â”œâ”€â”€ status_by_dosage_form.sql
+â”‚       â”œâ”€â”€ status_by_manufacturer.sql
+â”‚       â”œâ”€â”€ status_distribution.sql
+â”‚       â”œâ”€â”€ top_drugs.sql
+â”‚       â”œâ”€â”€ top_manufacturers.sql
+â”‚       â””â”€â”€ yearly_status_trend.sql
+â””â”€â”€ README.md
 ```
 ## SQL Analysis
 
@@ -222,7 +222,7 @@ My multidisciplinary background combines pharmaceutical domain knowledge with so
 
 ## Data Visualizations
 
-The project includes four visualizations generated using Python, Pandas, Matplotlib, and SQLite.
+The project includes seven visualizations generated using Python, Pandas, Matplotlib, and SQLite.
 
 ### 1. Shortage Status Distribution
 
@@ -239,3 +239,15 @@ The project includes four visualizations generated using Python, Pandas, Matplot
 ### 4. Yearly Shortage Trend
 
 ![Yearly Shortage Trend](reports/figures/04_yearly_shortage_trend.png)
+
+### 5. Therapeutic Category Distribution
+
+![Therapeutic Category Distribution](reports/figures/05_therapeutic_category_distribution.png)
+
+### 6. Shortage Reason Distribution
+
+![Shortage Reason Distribution](reports/figures/06_shortage_reason_distribution.png)
+
+### 7. Yearly Status Trend
+
+![Yearly Status Trend](reports/figures/07_yearly_status_trend.png)

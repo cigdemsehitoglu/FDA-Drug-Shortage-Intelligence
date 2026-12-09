@@ -98,3 +98,72 @@ print("Files created:")
 
 for file in sorted(OUTPUT_DIR.glob("*.png")):
     print("-", file.name)
+
+# 5. Therapeutic Category Distribution
+import ast
+
+category_counts = {}
+
+for value in df["therapeutic_category"].dropna():
+    try:
+        categories = ast.literal_eval(value) if isinstance(value, str) else value
+        if isinstance(categories, list):
+            for category in categories:
+                category_counts[category] = category_counts.get(category, 0) + 1
+    except (ValueError, SyntaxError):
+        continue
+
+category_series = pd.Series(category_counts).sort_values().tail(12)
+
+fig, ax = plt.subplots()
+category_series.plot(kind="barh", ax=ax)
+ax.set_title("Top 12 Therapeutic Categories in FDA Shortage Records")
+ax.set_xlabel("Number of Records")
+ax.set_ylabel("Therapeutic Category")
+plt.tight_layout()
+plt.savefig(OUTPUT_DIR / "05_therapeutic_category_distribution.png", dpi=300)
+plt.close()
+
+
+# 6. Shortage Reason Distribution
+reason_counts = (
+    df["shortage_reason"]
+    .fillna("Not reported")
+    .replace("", "Not reported")
+    .value_counts()
+    .sort_values()
+)
+
+fig, ax = plt.subplots()
+reason_counts.plot(kind="barh", ax=ax)
+ax.set_title("FDA Drug Shortage Reasons")
+ax.set_xlabel("Number of Records")
+ax.set_ylabel("Shortage Reason")
+plt.tight_layout()
+plt.savefig(OUTPUT_DIR / "06_shortage_reason_distribution.png", dpi=300)
+plt.close()
+
+
+# 7. Yearly Status Trend
+yearly_status = (
+    df.dropna(subset=["posting_year"])
+    .pivot_table(
+        index="posting_year",
+        columns="status",
+        values="generic_name",
+        aggfunc="count",
+        fill_value=0
+    )
+    .sort_index()
+)
+
+fig, ax = plt.subplots()
+yearly_status.plot(kind="line", marker="o", ax=ax)
+ax.set_title("FDA Drug Shortage Status by Initial Posting Year")
+ax.set_xlabel("Year")
+ax.set_ylabel("Number of Records")
+ax.legend(title="Status")
+ax.grid(True, alpha=0.3)
+plt.tight_layout()
+plt.savefig(OUTPUT_DIR / "07_yearly_status_trend.png", dpi=300)
+plt.close()
