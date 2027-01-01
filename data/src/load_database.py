@@ -1,56 +1,34 @@
+"""Command-line entry point for building the SQLite database."""
 
-import ast
-import sqlite3
-import json
-import pandas as pd
+from __future__ import annotations
 
-# Load cleaned CSV data
-csv_path = "data/processed/drug_shortages_cleaned.csv"
-df = pd.read_csv(csv_path)
+import argparse
+from pathlib import Path
 
+try:
+    from .database import build_database
+except ImportError:  # pragma: no cover - exercised by direct script execution.
+    from database import build_database
 
-def convert_nested_values(value):
-    if isinstance(value, str):
-        value = value.strip()
-
-        if value.startswith("[") or value.startswith("{"):
-            try:
-                value = ast.literal_eval(value)
-            except (ValueError, SyntaxError):
-                return value
-
-    if isinstance(value, (dict, list)):
-        return json.dumps(value, ensure_ascii=False)
-
-    return value
+BASE_DIR = Path(__file__).resolve().parents[2]
+DEFAULT_CSV = BASE_DIR / "data" / "processed" / "drug_shortages_cleaned.csv"
+DEFAULT_DATABASE = BASE_DIR / "database" / "drug_shortages.db"
 
 
-# Connect to SQLite database
-database_path = "database/drug_shortages.db"
-connection = sqlite3.connect(database_path)
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Build the SQLite database from the cleaned FDA shortage CSV."
+    )
+    parser.add_argument("--input", type=Path, default=DEFAULT_CSV)
+    parser.add_argument("--database", type=Path, default=DEFAULT_DATABASE)
+    args = parser.parse_args()
 
-# Create SQL table and insert records
-df.to_sql(
-    "drug_shortages",
-    connection,
-    if_exists="replace",
-    index=False
-)
+    result = build_database(args.input, args.database)
+    print("SQLite database created and validated")
+    print(f"Records imported: {result['row_count']:,}")
+    print(f"Database: {result['database_path']}")
+    print(f"Source SHA-256: {result['source_sha256']}")
 
-print("Data successfully imported into SQLite.")
-print("Records imported:", len(df))
-print("Table name: drug_shortages")
 
-# Close database connection
-# Verify imported records
-cursor = connection.cursor()
-
-cursor.execute("SELECT COUNT(*) FROM drug_shortages")
-
-record_count = cursor.fetchone()[0]
-
-print("\n--- DATABASE VALIDATION ---")
-print("Total records in database:", record_count)
-
-connection.close()
-connection.close()
+if __name__ == "__main__":
+    main()
