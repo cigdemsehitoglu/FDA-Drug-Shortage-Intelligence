@@ -1,4 +1,3 @@
-
 -- DRUG MANUFACTURER CONCENTRATION INDEX
 
 WITH manufacturer_counts AS (
@@ -27,10 +26,8 @@ concentration AS (
         dt.manufacturer_count,
         MAX(mc.current_records) AS top_manufacturer_records,
         SUM(
-            POWER(
-                100.0 * mc.current_records / dt.total_records,
-                2
-            )
+            (100.0 * mc.current_records / dt.total_records)
+            * (100.0 * mc.current_records / dt.total_records)
         ) AS record_concentration_index
     FROM manufacturer_counts mc
     JOIN drug_totals dt

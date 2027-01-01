@@ -241,3 +241,44 @@ The project includes seven visualizations generated using Python, Pandas, Matplo
 
 ![Yearly Status Trend](reports/figures/07_yearly_status_trend.png)
 
+
+
+## Reproducible local workflow
+
+The repository includes a saved FDA openFDA JSON snapshot. The scripts below
+rebuild the cleaned CSV and SQLite database from that snapshot; they do not
+silently download a newer snapshot from the FDA API.
+
+Install the project dependencies:
+
+\`\`\`bash
+python -m pip install -r requirements.txt
+\`\`\`
+
+Run the data preparation and database steps from the repository root:
+
+\`\`\`bash
+python data/src/load_data.py
+python data/src/load_database.py
+\`\`\`
+
+List the available SQL analyses, or run one directly without an interactive prompt:
+
+\`\`\`bash
+python data/src/run_analysis.py --list
+python data/src/run_analysis.py --query status_distribution
+\`\`\`
+
+Run the automated checks:
+
+\`\`\`bash
+python -m unittest discover -s tests -v
+\`\`\`
+
+The SQL runner opens the database in query-only mode. Nested FDA fields such as
+\`openfda\` and \`therapeutic_category\` are stored as JSON text in SQLite, and the
+database build records the input CSV hash and row count in \`pipeline_metadata\`.
+
+**Data interpretation:** this project counts FDA shortage presentation records.
+Record counts and record-based concentration metrics are not measurements of
+market share, on-hand inventory, manufacturing capacity, or patient impact.
